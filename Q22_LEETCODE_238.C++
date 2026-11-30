@@ -35,5 +35,19 @@ int main()
       vec.push_back(x);
    }
 //-----------------------------------------------------------------------------------
-
+vector<int>answer(num,1);
+for(int i=1;i<num;i++)
+{
+   answer[i] = vec[i-1]*answer[i-1];
+}
+ int suffix = 1;
+for(int i=num-2;i>=0;i--)
+{
+   suffix *= vec[i+1];
+   answer[i] = suffix*answer[i];
+}
+for(int i=0;i<num;i++)
+{
+   cout<<"[ "<<answer[i]<<" ], ";
+}
 }

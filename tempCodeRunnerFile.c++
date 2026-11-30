@@ -1,20 +1,37 @@
-/*THE PROBLEM -:
-Given an integer array nums, return an array answer such that answer[i] is equal to
-the product of all the elements of nums except nums[i].
-
-The product of any prefix or suffix of nums is guaranteed to fit in a 32-bit integer.
-
-You must write an algorithm that runs in O(n) time and without using the division operation.
-Example 1:
-
-Input: nums = [1,2,3,4]
-Output: [24,12,8,6]
+/*
+There are N books, each ith book has A[i] number of pages.  
+You have to allocate books to M number of students so that the maximum number of pages allocated to a student is minimum.   
+Each book should be allocated to a student.   
+Each student has to be allocated at least one book.   
+Allotment should be in contiguous order.   
+Calculate and return that minimum possible number.   
+Return -1 if a valid assignment is not possible.   
 */
 #include <iostream>
 #include <vector>
 using namespace std;
 vector<int>vec;
-int num=0;
+int num=0,student;
+bool midcheck(vector<int>vec,int maxallowedpage,int student)
+{
+   int student1 =1;
+   int pages = 0;
+   for(int i=0;i<vec.size();i++)
+   {
+      if(vec[i]>maxallowedpage)
+      {
+         return false;
+      }
+      pages += vec[i];
+      if(pages > maxallowedpage)
+      {
+         student1++;
+         pages=vec[i];
+      }
+      
+   }
+   return student1<=student ? true: false;
+}
 
 int main()
 {
@@ -34,18 +51,37 @@ int main()
       cin>>x;
       vec.push_back(x);
    }
+   cout<<"\nENTER NUMBER OF STUDENT ";
+cin>>student;
+if(student>vec.size())
+{
+   cout<<"STDUDENT IS MORE THAN BOOKS\n";
+   return 1;
+}
 //-----------------------------------------------------------------------------------
-vector<int>answer(1,num);
-for(int i=1;i<num;i++)
+int sum= 0;
+
+for(int i=0 ;i<num;i++)
 {
-   answer[i] = vec[i-1]*answer[i-1];
+   sum += vec[i];   
 }
-for(int i=num-2;i>=0;i--)
+int st = 0; 
+int end = sum;
+int mid;
+int ans= 0;
+while(st<=end)
 {
-   answer[i] = vec[i-1]*answer[i];
+   mid = st + (end - st) / 2;
+   if(midcheck(vec,mid,student))
+   {
+      ans = mid;
+      end = mid-1;
+   }
+   else
+   {
+      st = mid+1;
+   }
 }
-for(int i=0;i<num;i++)
-{
-   cout<<"[ "<<answer[i]<<" ], ";
-}
+cout<<endl<<ans;
+
 }
