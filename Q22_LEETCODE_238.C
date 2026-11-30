@@ -1,34 +1,39 @@
+/*THE PROBLEM -:
+Given an integer array nums, return an array answer such that answer[i] is equal to
+the product of all the elements of nums except nums[i].
+
+The product of any prefix or suffix of nums is guaranteed to fit in a 32-bit integer.
+
+You must write an algorithm that runs in O(n) time and without using the division operation.
+Example 1:
+
+Input: nums = [1,2,3,4]
+Output: [24,12,8,6]
+*/
 #include <iostream>
 #include <vector>
 using namespace std;
-vector<int>vec = {1,2,3,4}; 
-vector<int>ans; 
+vector<int>vec;
+int num=0;
+
 int main()
 {
-    int size = vec.size();
+   here1:
+   cout<<"ENTER YOUR ARRAY SIZE ";
+   cin>>num;
+   if(num<2)
+   {
+    cout<<"ENTER MORE THAN 1 NUMBER TO CONTINUE\n";
+    goto here1;
+   }
+   
+   cout<<"ENTER YOUR ARRAY HERE\n";
+   for(int i=0;i<num;i++)
+   {
+      int x;
+      cin>>x;
+      vec.push_back(x);
+   }
+//-----------------------------------------------------------------------------------
 
-
-    cout<<"\n----------------BRUTE FORCE APPROCH-O(n^2)-----------\n";
-    for(int i  =0; i<size;i++)
-        {
-            int product =1;
-            for(int j  =0; j<size;j++)
-                { 
-                    if(vec.at(i) != vec.at(j))
-                    {
-                        product *= vec.at(j);                      
-                    }
-                }
-            ans.push_back(product);
-        }
-    for(int i = 0; i< ans.size();i++)
-        {
-            cout<<ans.at(i)<<" ";
-        }
-    cout<<"\n--------------BETTER ALTERNATIVE-O(n)-----------\n"; 
-    
-    
-
-
-    
 }

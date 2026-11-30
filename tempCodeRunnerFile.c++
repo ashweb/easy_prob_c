@@ -1,16 +1,20 @@
 /*THE PROBLEM -:
-FIND THE MAX AREA THE ARRAY OF BUCKET KINDA CAN CONTAIN
-EG: Input: height = [1,8,6,2,5,4,8,3,7]
-    Output: 49
-Explanation: The above vertical lines are represented by array [1,8,6,2,5,4,8,3,7]. In this case, 
-the max area of water (blue section) the container can contain is 49.
+Given an integer array nums, return an array answer such that answer[i] is equal to
+the product of all the elements of nums except nums[i].
+
+The product of any prefix or suffix of nums is guaranteed to fit in a 32-bit integer.
+
+You must write an algorithm that runs in O(n) time and without using the division operation.
+Example 1:
+
+Input: nums = [1,2,3,4]
+Output: [24,12,8,6]
 */
 #include <iostream>
 #include <vector>
 using namespace std;
 vector<int>vec;
 int num=0;
-
 
 int main()
 {
@@ -30,17 +34,18 @@ int main()
       cin>>x;
       vec.push_back(x);
    }
-//----------------------TWO POINTER'S APPROACH-------------------------------------------
-int left_ptr = 0;
-int right_ptr =num-1;
-int maxwater =0; 
-while(left_ptr<right_ptr)
+//-----------------------------------------------------------------------------------
+vector<int>answer(1,num);
+for(int i=1;i<num;i++)
 {
-   //if vec[left_ptr] = vec[right_ptr] then min value returns first argument ans area still comes satisfied
-   int base = right_ptr-left_ptr;
-   int area = min(vec[left_ptr],vec[right_ptr])*base;
-   maxwater = max(maxwater,area);
-   vec[left_ptr]<=vec[right_ptr] ? left_ptr++ : right_ptr--;
+   answer[i] = vec[i-1]*answer[i-1];
 }
-cout<<"\nMAX AREA OF WATER IS : "<<maxwater;
+for(int i=num-2;i>=0;i--)
+{
+   answer[i] = vec[i-1]*answer[i];
+}
+for(int i=0;i<num;i++)
+{
+   cout<<"[ "<<answer[i]<<" ], ";
+}
 }
