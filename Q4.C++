@@ -9,7 +9,7 @@ If any element breaks that rule, print "Not Sorted".
  using namespace std;
  vector<int>vec;
  int num;
-int main()
+ int main()
 {
    cout<<"ENTER YOUR ARRAY SIZE ";
    cin>>num;
@@ -53,9 +53,5 @@ else
 {
    cout<<"ARRAY IS NOT SORTED";
 }
-
-
 return 0;
-
-
 }

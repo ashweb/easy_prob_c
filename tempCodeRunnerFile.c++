@@ -1,37 +1,27 @@
-/*
-There are N books, each ith book has A[i] number of pages.  
-You have to allocate books to M number of students so that the maximum number of pages allocated to a student is minimum.   
-Each book should be allocated to a student.   
-Each student has to be allocated at least one book.   
-Allotment should be in contiguous order.   
-Calculate and return that minimum possible number.   
-Return -1 if a valid assignment is not possible.   
+/*THE PROBLEM -:
+Search in Rotated Sorted Array-:
+
+There is an integer array nums sorted in ascending order (with distinct values).
+
+Prior to being passed to your function, nums is possibly left rotated at an unknown index k (1 <= k < nums.length) 
+such that the resulting array is [nums[k], nums[k+1], ..., nums[n-1], nums[0], nums[1], ..., nums[k-1]] (0-indexed). 
+
+For example, [0,1,2,4,5,6,7] might be left rotated by 3 indices and become [4,5,6,7,0,1,2].
+
+Given the array nums after the possible rotation and an integer target, 
+return the index of target if it is in nums, or -1 if it is not in nums.
+
+You must write an algorithm with O(log n) runtime complexity.
+Example 1:
+
+Input: nums = [4,5,6,7,0,1,2], target = 0
+Output: 4
 */
 #include <iostream>
 #include <vector>
 using namespace std;
 vector<int>vec;
-int num=0,student;
-bool midcheck(vector<int>vec,int maxallowedpage,int student)
-{
-   int student1 =1;
-   int pages = 0;
-   for(int i=0;i<vec.size();i++)
-   {
-      if(vec[i]>maxallowedpage)
-      {
-         return false;
-      }
-      pages += vec[i];
-      if(pages > maxallowedpage)
-      {
-         student1++;
-         pages=vec[i];
-      }
-      
-   }
-   return student1<=student ? true: false;
-}
+int num=0,target;
 
 int main()
 {
@@ -51,37 +41,41 @@ int main()
       cin>>x;
       vec.push_back(x);
    }
-   cout<<"\nENTER NUMBER OF STUDENT ";
-cin>>student;
-if(student>vec.size())
-{
-   cout<<"STDUDENT IS MORE THAN BOOKS\n";
-   return 1;
-}
+   cout<<"\nENTER YOUR TARGET ";
+   cin>>target;
 //-----------------------------------------------------------------------------------
-int sum= 0;
-
-for(int i=0 ;i<num;i++)
-{
-   sum += vec[i];   
-}
-int st = 0; 
-int end = sum;
-int mid;
-int ans= 0;
+int st = 0;
+int end = vec.size()-1;
 while(st<=end)
 {
-   mid = st + (end - st) / 2;
-   if(midcheck(vec,mid,student))
+  int mid = st + (end-st)/2;
+   if(target == vec[mid])
    {
-      ans = mid;
-      end = mid-1;
+      cout<<"TARGET : "<<mid;
+      return 0;
    }
-   else
+   if(vec[mid] >= vec[st])   //FIRSTLY CHECKING LEFT SIDE IS SORTED
    {
-      st = mid+1;
+      if(target<=vec[mid]&& target>=vec[st])   //SECONDLY CHECKING IF TARGET IS LEFT SIDE
+      {
+         end = mid-1;
+      }
+      else      // THRIDLY CHECKING IF TARGET IS RIGHT SIDE
+      {
+         st = mid+1;
+      }
    }
+   else if(vec[mid] <= vec[end])  // OR FIRSTLY CHECKING RIGHT SIDE IS SORTED
+   {
+      if(target>=vec[mid]&& target<=vec[end]) // OR SECONDLY CHECKING IF TARGET IS LEFT SIDE
+      {
+         st = mid+1;
+      }
+      else           // OR THRIDLY CHECKING IF TARGET IS RIGHT SIDE
+      {
+         end = mid-1;
+      }
+   }
+   
 }
-cout<<endl<<ans;
-
 }
