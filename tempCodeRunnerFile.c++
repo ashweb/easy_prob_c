@@ -1,27 +1,23 @@
-/*THE PROBLEM -:
-Search in Rotated Sorted Array-:
+/*
+THE PROBLEM -:
+Single Element in a Sorted Array-:
 
-There is an integer array nums sorted in ascending order (with distinct values).
+You are given a sorted array consisting of only integers where every element appears exactly twice, except for one element which appears exactly once.
 
-Prior to being passed to your function, nums is possibly left rotated at an unknown index k (1 <= k < nums.length) 
-such that the resulting array is [nums[k], nums[k+1], ..., nums[n-1], nums[0], nums[1], ..., nums[k-1]] (0-indexed). 
+Return the single element that appears only once.
 
-For example, [0,1,2,4,5,6,7] might be left rotated by 3 indices and become [4,5,6,7,0,1,2].
+Your solution must run in O(log n) time and O(1) space.
 
-Given the array nums after the possible rotation and an integer target, 
-return the index of target if it is in nums, or -1 if it is not in nums.
-
-You must write an algorithm with O(log n) runtime complexity.
 Example 1:
 
-Input: nums = [4,5,6,7,0,1,2], target = 0
-Output: 4
+Input: nums = [1,1,2,3,3,4,4,8,8]
+Output: 2
 */
 #include <iostream>
 #include <vector>
 using namespace std;
 vector<int>vec;
-int num=0,target;
+int num=0;
 
 int main()
 {
@@ -41,41 +37,39 @@ int main()
       cin>>x;
       vec.push_back(x);
    }
-   cout<<"\nENTER YOUR TARGET ";
-   cin>>target;
 //-----------------------------------------------------------------------------------
 int st = 0;
 int end = vec.size()-1;
 while(st<=end)
 {
-  int mid = st + (end-st)/2;
-   if(target == vec[mid])
+   int mid = st + (end-st)/2;
+   if(vec[mid] != vec[mid-1] && vec[mid] != vec[mid+1])
    {
-      cout<<"TARGET : "<<mid;
+      cout<<"FOREMOST APPEARING UNIQUE NUMBER IS : "<<vec[mid];
       return 0;
    }
-   if(vec[mid] >= vec[st])   //FIRSTLY CHECKING LEFT SIDE IS SORTED
+   if(mid %2 == 0)
    {
-      if(target<=vec[mid]&& target>=vec[st])   //SECONDLY CHECKING IF TARGET IS LEFT SIDE
-      {
-         end = mid-1;
-      }
-      else      // THRIDLY CHECKING IF TARGET IS RIGHT SIDE
+  if(mid>0 && vec[mid-1]!=vec[mid])
+     {
+         st = mid+1;
+     }
+     else 
+     {
+      end = mid-1;
+     }
+   }
+   else if(mid %2 != 0)
+   {
+      if(mid>0 && vec[mid-1]==vec[mid])
       {
          st = mid+1;
       }
-   }
-   else if(vec[mid] <= vec[end])  // OR FIRSTLY CHECKING RIGHT SIDE IS SORTED
-   {
-      if(target>=vec[mid]&& target<=vec[end]) // OR SECONDLY CHECKING IF TARGET IS LEFT SIDE
-      {
-         st = mid+1;
-      }
-      else           // OR THRIDLY CHECKING IF TARGET IS RIGHT SIDE
+      else
       {
          end = mid-1;
       }
    }
-   
 }
+cout<<"NO UNIQUE ELEMENT";
 }
