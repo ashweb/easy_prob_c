@@ -13,59 +13,55 @@ wrap around to the front, resulting in [4, 5, 1, 2, 3].
 //METHOD 1-:
 
 #include <iostream>
-#include <algorithm>
 #include <vector>
+#include <algorithm>
 using namespace std;
-vector<int>arr;
-
-
-int size,k,num=0;
+int size,k;
+vector<int>vec;
 
 int main()
 {
-    cout<<"ENTER NUMBER OF ARRAY ELEMENTS ";
+    cout<<"ENTER YOUR ARRAY SIZE: ";
     cin>>size;
-    cout<<"ENTER ARRAY ELEMENTS\n";
-    for(int p = 0; p<size;p++)
+    cout<<"ENTER YOUR ARRAY\n";
+    for(int i=0;i<size;i++)
     {
         int x;
         cin>>x;
-    arr.push_back(x);
-    }   
-    cout<<"ENTER ROTATED ELEMENTS ";
+        vec.push_back(x);
+    }
+    cout<<"ENTER YOUR ROTATION SIZE : ";
     cin>>k;
-vector<int>tmparr(size);
-    for(int y = size-k; y<size ; y++)
-    {
-        tmparr[num]=arr[y];
-        num++;
-    }
-    
-    for(int l=0;l<size-k;l++)
-    {
-        tmparr[num] = arr[l];
-        num++;
-    }
-
-
-    cout<<"\nMETHOD 1 (STANDARD)\n\n";
-      for(int j=0;j<size;j++)
+   //STANDARD
+   /*
+   for(int i=0;i<k;i++)
    {
-    cout<<tmparr[j];
+    swap(vec[i],vec[size-k+i]);
    }
-
-//METHOD 2 -:
- cout<<"\n-----------\n";
-
- cout<<"\nMETHOD -2 (BETTER ALT)\n";
-
-
-    rotate(arr.begin(),arr.begin() +size-k,arr.end());//make sure you apply std:: in first while putting this on leetcode cause of fucntion name mismatch
-   
-      for(int j=0;j<size;j++)
-   {
-    cout<<arr[j];
+   int num=0;
+   int j = size-k;
+   while(j<=size-1)
+   {num=0;
+    int h=j;
+ while(num<=size-2*k)
+{ 
+    swap(vec[h],vec[h-1]);
+    num++;
+    h--;
    }
-
-    
+   j++;
+}
+cout<<"\n";
+for(int i=0;i<size;i++)
+    {
+        cout<<" "<<vec[i];
+    }
+        */
+        
+    //ONE-LINE ALTERNATIVE
+    rotate(vec.begin(),vec.begin()+size-k,vec.end());//vec.begin() =1 not 0
+    for(int i=0;i<size;i++)
+    {
+        cout<<" "<<vec[i];
+    }
 }
