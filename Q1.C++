@@ -11,62 +11,35 @@ the peak is 20 and 5.
 #include <iostream>
 #include <vector>
 using namespace std;
-vector<int>h1;
 int size;
-
+vector<int>vec;
 int main()
 {
     cout<<"ENTER YOUR ARRAY SIZE : ";
     cin>>size;
-    cout<<"ENTER YOUT ARRAY HERE\n";
-    for(int i =0;i<size;i++)
+     cout<<"\nENTER YOUT ARRAY HERE\n";
+    for(int i=0;i<size;i++)
     {
-        int x=0;
+        int x;
         cin>>x;
-        h1.push_back(x);
+        vec.push_back(x);
     }
-    int st=0;
-for(int i=0;i<size;i++)
-{
-    if(i==0)
-    {
-        if(h1[i]>=h1[i+1])
+    //-----------------------------------------------------
+    if(vec[0]>=vec[1] )
         {
-            cout<<"\n\n1st peak element is : "<<h1[i];
-            if(h1[i]>=st)
-            {
-                st = h1[i];
-            }
-        } 
-        continue;
-    }
-    if(i != size-1)
+            cout<<"\nPEAK ELEMENT : "<<vec[0];
+        }
+    for(int i=1;i<size-1;i++)
     {
-    if(h1[i]>=h1[i+1] && h1[i]>=h1[i-1])
-    {
-        cout<<"\n\nnext peak element is : "<<h1[i];
-         if(h1[i]>=st)
-            {
-                st = h1[i];
-            }
-    }
-    }   
-     if(i==size-1)
-    {
-        if(h1[i]>=h1[i-1])
-        {
-            cout<<"\n\nlast peak element : "<<h1[i];
-             if(h1[i]>=st)
-            {
-                st = h1[i];
-            }
-        } 
         
-    } 
-    
-    
-
-}
-cout<<"\n\nHENCE FINAL LARGEST AMOUNT IS "<<st;
-   
+        if(vec[i]>=vec[i+1] && vec[i]>= vec[i-1])
+        {
+            cout<<"\nPEAK ELEMENT : "<<vec[i];
+        }
+        
+    }
+    if(vec[size-1]>= vec[size-2])
+        {
+            cout<<"\nPEAK ELEMENT : "<<vec[size-1];
+        }
 }

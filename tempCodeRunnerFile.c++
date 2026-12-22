@@ -1,17 +1,16 @@
 /*
 THE PROBLEM -:
-Single Element in a Sorted Array-:
+Peak Index in a Mountain Array-:
 
-You are given a sorted array consisting of only integers where every element appears exactly twice, except for one element which appears exactly once.
-
-Return the single element that appears only once.
-
-Your solution must run in O(log n) time and O(1) space.
+You are given an integer mountain array arr of length n where the values 
+increase to a peak element and then decrease.
+Return the index of the peak element.
+Your task is to solve it in O(log(n)) time complexity.
 
 Example 1:
 
-Input: nums = [1,1,2,3,3,4,4,8,8]
-Output: 2
+Input: arr = [0,1,0]
+Output: 1
 */
 #include <iostream>
 #include <vector>
@@ -38,38 +37,10 @@ int main()
       vec.push_back(x);
    }
 //-----------------------------------------------------------------------------------
-int st = 0;
+int st =0;
 int end = vec.size()-1;
 while(st<=end)
 {
-   int mid = st + (end-st)/2;
-   if(vec[mid] != vec[mid-1] && vec[mid] != vec[mid+1])
-   {
-      cout<<"FOREMOST APPEARING UNIQUE NUMBER IS : "<<vec[mid];
-      return 0;
-   }
-   if(mid %2 == 0)
-   {
-  if(mid>0 && vec[mid-1]!=vec[mid])
-     {
-         st = mid+1;
-     }
-     else 
-     {
-      end = mid-1;
-     }
-   }
-   else if(mid %2 != 0)
-   {
-      if(mid>0 && vec[mid-1]==vec[mid])
-      {
-         st = mid+1;
-      }
-      else
-      {
-         end = mid-1;
-      }
-   }
+   
 }
-cout<<"NO UNIQUE ELEMENT";
 }
