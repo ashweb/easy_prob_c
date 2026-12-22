@@ -4,7 +4,6 @@ using namespace std;
 int size;
 vector<int>vec;
 int main()
-//SNOWBALL APPROACH
 {
  cout<<"ENTER YOUR ARRAY SIZE ";
    cin>>size;
@@ -15,16 +14,24 @@ int main()
       cin>>x;
       vec.push_back(x);
    }
-   int end = 0;
-   for(int i=0;i<size;i++)
+   int st=0,end=size-1;
+   while(st<=end)
    {
-    if(vec[i]!=0)
+    if(vec[st]%2==0)
     {
-    swap(vec[i],vec[end++]);
+        st++;
+    }
+    else if(vec[st]%2!=0)
+    {
+        end--;
+    }
+    else
+    {
+        swap(vec[st++],vec[end--]);
     }
    }
-for(int i=0;i<size;i++)
-{
-cout<<" "<<vec[i];
-}
+  for(int i=0 ;i <size;i++)
+   {
+      cout<<vec[i]<<" ";
+   }
 }

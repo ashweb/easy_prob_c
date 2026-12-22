@@ -2,7 +2,7 @@
 The Problem:
 Write a C program that takes an array of integers (size entered by the user).
 
-Count the occurrence (frequency) of each unique element in the array 
+Count the total occurance of all unique element in the array 
 */
 #include <iostream>
 #include <vector>

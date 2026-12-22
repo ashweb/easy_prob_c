@@ -1,61 +1,43 @@
 //manipulating an array
 /*
 TAKE AN ARRAY INPUT FROM USER AND SEPERATE ALL EVEN AS WELL ODD NUMBERS 
-INTO EACH DIFFERENT TEMP ARRAY AND PRINT THOSE ARRAY
+INTO LEFT AND RIGHT RESPECTIVELY IN THE SAME ARRAY/VECTOR
 */
 
 #include <iostream>
 #include <vector>
 using namespace std;
+int size;
 vector<int>vec;
-vector<int>even;
-vector<int>odd;
-void printer(int num,vector<int>&vec);
-int num=0;
-
 int main()
 {
-   here1:
-    cout<<"ENTER YOUR ARRAY SIZE ";
-   cin>>num;
-   if(num<2)
-   {
-    cout<<"ENTER MORE THAN 1 NUMBER TO CONTINUE\n";
-    goto here1;
-   }
-   
+ cout<<"ENTER YOUR ARRAY SIZE ";
+   cin>>size;
    cout<<"ENTER YOUR ARRAY HERE\n";
-   for(int i=0;i<num;i++)
+   for(int i=0;i<size;i++)
    {
       int x;
       cin>>x;
       vec.push_back(x);
    }
-//-----------------------------------------------------------------------
-for(int i=0;i<num;i++)
-{
-   if(vec[i] %2 ==0)
+   int st=0,end=size-1;
+   while(st<=end)
    {
-      even.push_back(vec[i]);
+    if(vec[st]%2==0)
+    {
+        st++;
+    }
+    else if(vec[st]%2!=0)
+    {
+        end--;
+    }
+    else
+    {
+        swap(vec[st++],vec[end--]);
+    }
    }
-   else if(vec[i] %2 !=0)
+  for(int i=0 ;i <size;i++)
    {
-       odd.push_back(vec[i]);
+      cout<<vec[i]<<" ";
    }
-}
-cout<<"\nEVEN :\n";
-printer(even.size(),even);
-cout<<"\nODD :\n";
-printer(odd.size(),odd);
-}
-
-
-void printer(int size_taken,vector<int>&even_odd)
-{
-   cout<<"[ ";
-   for(int i=0 ;i <size_taken;i++)
-   {
-      cout<<even_odd[i]<<" ";
-   }
-   cout<<" ]";
 }
