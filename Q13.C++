@@ -8,10 +8,9 @@ USING BITWISE XOR LOGIC WE KNOW -:
 0^1 - 1
 1^1 - 0
 Rule of thumb: same bits give 0, different bits give 1
-
+IF N BE ANY NUMBER
 N^0 - UNCHANGED(N XOR WITH 0 UNCHANGED)
-N^0 - CHANGED(N XOR WITH 1 CHANGED)
-
+N^1 - CHANGES(N XOR WITH 1 CHANGED)
 */
 
 #include <iostream>
