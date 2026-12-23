@@ -1,37 +1,33 @@
 #include <iostream>
 #include <vector>
 using namespace std;
-int size;
-vector<int>vec;
+vector<int>vec={1,2,1,0,1,0,0,2,1,0};
+
 int main()
 {
- cout<<"ENTER YOUR ARRAY SIZE ";
-   cin>>size;
-   cout<<"ENTER YOUR ARRAY HERE\n";
-   for(int i=0;i<size;i++)
-   {
-      int x;
-      cin>>x;
-      vec.push_back(x);
-   }
-   int st=0,end=size-1;
-   while(st<=end)
-   {
-    if(vec[st]%2==0)
+    int high = vec.size()-1;
+    int low = 0;
+    int mid = 0;
+   
+    while(mid<=high)
     {
-        st++;
+        if(vec[mid]==0)
+        {
+            swap(vec[mid],vec[low++]);
+        }
+        else if(vec[mid]==1)
+        {
+            mid++;
+        }
+        else 
+        {
+            swap(vec[mid],vec[high--]);
+            
+        }
+        
     }
-    else if(vec[st]%2!=0)
-    {
-        end--;
-    }
-    else
-    {
-        swap(vec[st++],vec[end--]);
-    }
-   }
-  for(int i=0 ;i <size;i++)
-   {
-      cout<<vec[i]<<" ";
-   }
+     for(int i=0;i<vec.size();i++)
+  {
+   cout<<"["<<vec[i]<<"]";
+}
 }
